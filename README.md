@@ -10,12 +10,12 @@ This project investigates whether housing in Kentucky has become more or less af
 
 | Source | Series | Frequency | Range Used |
 |---|---|---|---|
-| Zillow Research | Home Value Index (ZHVI), Kentucky | Monthly | 2000-2024 |
-| FRED | Median Household Income, Kentucky (MEHOINUSKYA646N) | Annual | 2000-2024 |
-| FRED | 30-Year Fixed Mortgage Rate (MORTGAGE30US) | Weekly | 2000-2024 |
-| FRED | CPI, All Urban Consumers (CPIAUCSL) | Monthly | 2000-2024 |
+| [Zillow Research](https://www.zillow.com/research/data/) | Home Value Index (ZHVI), Kentucky | Monthly | 2000-2024 |
+| [FRED](https://fred.stlouisfed.org/series/MEHOINUSKYA646N) | Median Household Income, Kentucky (MEHOINUSKYA646N) | Annual | 2000-2024 |
+| [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US) | 30-Year Fixed Mortgage Rate (MORTGAGE30US) | Weekly | 2000-2024 |
+| [FRED](https://fred.stlouisfed.org/series/CPIAUCSL) | CPI, All Urban Consumers (CPIAUCSL) | Monthly | 2000-2024 |
 
-All sub-annual series (monthly/weekly) were aggregated to yearly averages so every dataset could be joined on a shared `year` column.
+Zillow data is provided by Zillow Research; FRED series are provided by the Federal Reserve Bank of St. Louis. All sub-annual series (monthly/weekly) were aggregated to yearly averages so every dataset could be joined on a shared `year` column.
 
 ## Project Structure
 
