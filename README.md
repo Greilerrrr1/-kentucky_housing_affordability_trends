@@ -62,6 +62,7 @@ Zillow data is provided by Zillow Research; FRED series are provided by the Fede
 - Zillow's ZHVI is a smoothed estimate, not actual transaction prices, while income data is survey-based — a methodological difference worth keeping in mind when comparing the two directly.
 - Mortgage rate and CPI data are national-level figures applied uniformly across Kentucky, since state-level series aren't available for those two variables.
 - Scoped to the state level; county-level affordability is not captured.
+
 ## How to Run
 
 1. Clone the repository (the `data/` folder already includes all four raw CSVs).
@@ -83,3 +84,12 @@ Zillow data is provided by Zillow Research; FRED series are provided by the Fede
 5. When finished, deactivate the virtual environment: deactivate
 
 See `data_dictionary.md` for full field definitions.
+
+
+
+
+## Acknowledgements
+
+- Built with [pandas](https://pandas.pydata.org/) and [matplotlib](https://matplotlib.org/).
+- Database built with Python's built-in `sqlite3` module.
+- [Claude](https://claude.ai) (Anthropic) was used to help enhance the matplotlib visualizations and to generate the Mermaid.js code for the ERD diagram.
