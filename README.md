@@ -46,9 +46,9 @@ All sub-annual series (monthly/weekly) were aggregated to yearly averages so eve
 
 ## Methodology
 
-1. **Cleaning** (`notebooks/01_data_cleaning.ipynb`) — Filtered Zillow data to Kentucky, reshaped wide-to-long, aggregated monthly values to yearly averages. Renamed and filtered FRED income, CPI, and mortgage rate series to 2000-2024 and aggregated to yearly. Merged all four yearly series into a single table on `year`.
-2. **Feature engineering** (`notebooks/02_feature_engineering.ipynb`) — Calculated price-to-income ratio, inflation-adjusted (real dollar) home value and income, year-over-year % change, rolling 3-year volatility, months of income required to buy, year-over-year change in the affordability ratio, and an outlier flag based on YoY change relative to the 25-year average. Loaded the final table into a SQLite database with three tables: `Home_Values`, `Household_Income`, and `Affordability_Metrics`, all joined on `year`.
-3. **Analysis** (`notebooks/03_analysis_visuals.ipynb`) — Produced all required visualizations, ranked all 25 years by affordability, identified the top 3 best and worst years to buy, and compared the recent (2020-2024) price run-up to the pre-2008 (2003-2007) run-up.
+1. **Cleaning** (`notebooks/01_data_cleaning.ipynb`) — Filtered Zillow data to Kentucky, reshaped wide-to-long, aggregated monthly values to yearly averages. Renamed and filtered FRED income, CPI, and mortgage rate series to 2000-2024 and aggregated to yearly using a reusable `clean_fred_series()` function. Checked for and confirmed no duplicate or missing rows. Merged all four yearly series into a single table on `year`.
+2. **Feature engineering** (`notebooks/02_feature_engineering.ipynb`) — Calculated price-to-income ratio, inflation-adjusted (real dollar) home value and income (via a custom `adjust_for_inflation()` function), year-over-year % change, rolling 3-year volatility, months of income required to buy, year-over-year change in the affordability ratio, and an outlier flag based on YoY change relative to the 25-year average. Loaded the final table into a SQLite database with three tables — `Home_Values`, `Household_Income`, and `Affordability_Metrics` — all joined on `year`. See `figures/ERD/` for the database schema diagram.
+3. **Analysis** (`notebooks/03_analysis_visuals.ipynb`) — Queried the SQLite database directly using joins, grouping/aggregation, and a HAVING clause with a subquery to identify the best/worst years and decades relative to the 25-year average. Produced all required visualizations using a reusable `save_chart()` helper, ranked all 25 years by affordability, identified the top 3 best and worst years to buy, and compared the recent (2020-2024) price run-up to the pre-2008 (2003-2007) run-up.
 
 ## Key Findings
 
@@ -62,7 +62,6 @@ All sub-annual series (monthly/weekly) were aggregated to yearly averages so eve
 - Zillow's ZHVI is a smoothed estimate, not actual transaction prices, while income data is survey-based — a methodological difference worth keeping in mind when comparing the two directly.
 - Mortgage rate and CPI data are national-level figures applied uniformly across Kentucky, since state-level series aren't available for those two variables.
 - Scoped to the state level; county-level affordability is not captured.
-
 ## How to Run
 
 1. Clone the repository (the `data/` folder already includes all four raw CSVs).
