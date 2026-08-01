@@ -20,26 +20,28 @@ All sub-annual series (monthly/weekly) were aggregated to yearly averages so eve
 ## Project Structure
 
 ```
-kentucky_housing_affordability_trends/
 ├── notebooks/
-│   ├── 01_data_cleaning.ipynb          # Load, clean, and merge all 4 raw datasets
-│   ├── 02_feature_engineering.ipynb    # Derived metrics + builds the SQLite database
-│   └── 03_analysis_visuals.ipynb       # Required visualizations, ranking analysis, findings
+│ ├── 01_data_cleaning.ipynb # Load, clean, and merge all 4 raw datasets
+│ ├── 02_feature_engineering.ipynb # Derived metrics + builds the SQLite database
+│ └── 03_analysis_visuals.ipynb # Required visualizations, ranking analysis, findings
 ├── data/
-│   ├── State_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv   # Raw Zillow ZHVI
-│   ├── MEHOINUSKYA646N.csv             # Raw FRED household income
-│   ├── MORTGAGE30US.csv                # Raw FRED mortgage rate
-│   ├── CPIAUCSL.csv                    # Raw FRED CPI
-│   ├── combined_cleaned.csv            # Output of notebook 01 (input to 02)
-│   ├── combined_final.csv              # Output of notebook 02 (input to 03)
-│   └── kentucky_housing.db             # SQLite database (3 tables, joined on year)
+│ ├── State_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv # Raw Zillow ZHVI
+│ ├── MEHOINUSKYA646N.csv # Raw FRED household income
+│ ├── MORTGAGE30US.csv # Raw FRED mortgage rate
+│ ├── CPIAUCSL.csv # Raw FRED CPI
+│ ├── combined_cleaned.csv # Output of notebook 01 (input to 02)
+│ ├── combined_final.csv # Output of notebook 02 (input to 03)
+│ └── kentucky_housing.db # SQLite database (3 tables, joined on year)
 ├── figures/
-│   ├── figure1_price_to_income_ratio.png
-│   ├── figure2_years_ranked_affordability.png
-│   ├── figure3_yoy_pct_change.png
-│   └── figure4_ratio_yoy_change.png
+│ ├── ERD/ # Entity-relationship diagram for the database
+│ ├── figure1_price_to_income_ratio.png
+│ ├── figure2_years_ranked_affordability.png
+│ ├── figure3_yoy_pct_change.png
+│ ├── figure4_ratio_yoy_change.png
+│ └── figure5_real_vs_nominal.png
 ├── README.md
-└── data_dictionary.md
+├── data_dictionary.md
+└── requirements.txt
 ```
 
 ## Methodology
