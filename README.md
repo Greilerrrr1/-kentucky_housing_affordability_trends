@@ -65,10 +65,21 @@ Zillow data is provided by Zillow Research; FRED series are provided by the Fede
 ## How to Run
 
 1. Clone the repository (the `data/` folder already includes all four raw CSVs).
-2. Run `notebooks/01_data_cleaning.ipynb` — generates `data/combined_cleaned.csv`.
-3. Run `notebooks/02_feature_engineering.ipynb` — generates `data/combined_final.csv` and `data/kentucky_housing.db`.
-4. Run `notebooks/03_analysis_visuals.ipynb` — generates all required visualizations into `figures/` and produces the findings writeup.
+2. Create and activate a virtual environment: 
+ **Windows (Git Bash):**
+    python -m venv .venv
+    source .venv/Scripts/activate
+**macOS/Linux:**
+    python3 -m venv .venv
+    source .venv/bin/activate
+3. Install dependencies: pip install -r requirements.txt
+4. Run the notebooks in order (each depends on the output of the previous one):
+   - `notebooks/01_data_cleaning.ipynb` — generates `data/combined_cleaned.csv`
+   - `notebooks/02_feature_engineering.ipynb` — generates `data/combined_final.csv` and `data/kentucky_housing.db`
+   - `notebooks/03_analysis_visuals.ipynb` — generates all required visualizations into `figures/` and produces the findings writeup
 
-Notebooks must be run in order, since each one depends on the output of the previous one. All file paths are relative, assuming notebooks are run from inside the `notebooks/` folder.
+   All file paths are relative, assuming notebooks are run from inside the `notebooks/` folder.
+
+5. When finished, deactivate the virtual environment: deactivate
 
 See `data_dictionary.md` for full field definitions.
